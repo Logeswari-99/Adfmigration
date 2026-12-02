@@ -1,0 +1,16 @@
+{
+	"name": "adfdevtest01",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "fa328ed8-f3f4-4ee6-8ea0-aab3ba8410cc",
+		"tenantId": "2b8c6bfa-6e16-4220-af2d-836a05bf91fb"
+	}
+}
