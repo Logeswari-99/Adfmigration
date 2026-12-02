@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adfdevtest01"
+		},
+		"DS_SINK_PARQUET_accountKey": {
+			"value": ""
+		},
+		"DS_SQLSERVER_STOREPROCEDURE_password": {
+			"value": ""
+		},
+		"LS_DELETE_ACTIVITY_accountKey": {
+			"value": ""
+		},
+		"LS_MULTIPLEFILES_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_MULTIPLE_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_RESTAPI_OUTPUT_accountKey": {
+			"value": ""
+		},
+		"LS_RESTAPI_PARQUET_accountKey": {
+			"value": ""
+		},
+		"LS_SOURCE_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_SQLSERVER_DB_password": {
+			"value": ""
+		},
+		"LS_SQL_ADLS_accountKey": {
+			"value": ""
+		},
+		"DS_SINK_PARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"DS_SQLSERVER_STOREPROCEDURE_properties_typeProperties_server": {
+			"value": "DESKTOP-UMH8AAF\\SQLEXPRESS01"
+		},
+		"DS_SQLSERVER_STOREPROCEDURE_properties_typeProperties_database": {
+			"value": "AdventureWorks2025"
+		},
+		"DS_SQLSERVER_STOREPROCEDURE_properties_typeProperties_userName": {
+			"value": "sa"
+		},
+		"LS_DELETE_ACTIVITY_properties_typeProperties_url": {
+			"value": "https://storagedeletetest01.dfs.core.windows.net/"
+		},
+		"LS_MULTIPLEFILES_CSV_properties_typeProperties_url": {
+			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"LS_MULTIPLE_CSV_properties_typeProperties_url": {
+			"value": "https://adlsdevsourcetest01.dfs.core.windows.net/"
+		},
+		"LS_RESTAPI_properties_typeProperties_url": {
+			"value": "https://retoolapi.dev/5yDVOt/data"
+		},
+		"LS_RESTAPI_OUTPUT_properties_typeProperties_url": {
+			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"LS_RESTAPI_PARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"LS_SOURCE_CSV_properties_typeProperties_url": {
+			"value": "https://adlsdevsourcetest01.dfs.core.windows.net/"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_server": {
+			"value": "DESKTOP-UMH8AAF\\SQLEXPRESS01"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_database": {
+			"value": "AdventureWorks2025"
+		},
+		"LS_SQLSERVER_DB_properties_typeProperties_userName": {
+			"value": "sa"
+		},
+		"LS_SQL_ADLS_properties_typeProperties_url": {
+			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
