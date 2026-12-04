@@ -55,6 +55,18 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_BULKPARQUET'"
 		},
+		"DS_EVENTFILES_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'DS_EVENTFILES'"
+		},
+		"LS_EVENT_MANUALFILES_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_EVENT_MANUALFILES'"
+		},
+		"LS_MANUALFILE_PARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_MANUALFILE_PARQUET'"
+		},
 		"DS_SINK_PARQUET_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adlsdevsinktest01.dfs.core.windows.net/"
@@ -123,6 +135,22 @@
 			"type": "string",
 			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
 		},
+		"DS_EVENTFILES_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
+		},
+		"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
+		"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
+		"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -180,6 +208,15 @@
 					"LS_BULKPARQUET_accountKey": {
 						"value": "[parameters('LS_BULKPARQUET_accountKey')]"
 					},
+					"DS_EVENTFILES_accountKey": {
+						"value": "[parameters('DS_EVENTFILES_accountKey')]"
+					},
+					"LS_EVENT_MANUALFILES_accountKey": {
+						"value": "[parameters('LS_EVENT_MANUALFILES_accountKey')]"
+					},
+					"LS_MANUALFILE_PARQUET_accountKey": {
+						"value": "[parameters('LS_MANUALFILE_PARQUET_accountKey')]"
+					},
 					"DS_SINK_PARQUET_properties_typeProperties_url": {
 						"value": "[parameters('DS_SINK_PARQUET_properties_typeProperties_url')]"
 					},
@@ -212,6 +249,15 @@
 					},
 					"LS_BULKPARQUET_properties_typeProperties_url": {
 						"value": "[parameters('LS_BULKPARQUET_properties_typeProperties_url')]"
+					},
+					"DS_EVENTFILES_properties_typeProperties_url": {
+						"value": "[parameters('DS_EVENTFILES_properties_typeProperties_url')]"
+					},
+					"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
+						"value": "[parameters('LS_EVENT_MANUALFILES_properties_typeProperties_url')]"
+					},
+					"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_MANUALFILE_PARQUET_properties_typeProperties_url')]"
 					}
 				}
 			},
@@ -259,6 +305,29 @@
 			},
 			"dependsOn": [
 				"[resourceId('Microsoft.Resources/deployments', 'adfdevtest01_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "adfdevtest01_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+						"value": "[parameters('EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adfdevtest01_ArmTemplate_1')]"
 			]
 		}
 	]
