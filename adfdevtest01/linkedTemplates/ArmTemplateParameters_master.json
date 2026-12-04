@@ -5,13 +5,28 @@
 		"factoryName": {
 			"value": "adfdevtest01"
 		},
+		"DS_CSVBULK_accountKey": {
+			"value": ""
+		},
+		"DS_EVENTFILES_accountKey": {
+			"value": ""
+		},
 		"DS_SINK_PARQUET_accountKey": {
 			"value": ""
 		},
 		"DS_SQLSERVER_STOREPROCEDURE_password": {
 			"value": ""
 		},
+		"LS_BULKPARQUET_accountKey": {
+			"value": ""
+		},
 		"LS_DELETE_ACTIVITY_accountKey": {
+			"value": ""
+		},
+		"LS_EVENT_MANUALFILES_accountKey": {
+			"value": ""
+		},
+		"LS_MANUALFILE_PARQUET_accountKey": {
 			"value": ""
 		},
 		"LS_MULTIPLEFILES_CSV_accountKey": {
@@ -35,20 +50,11 @@
 		"LS_SQL_ADLS_accountKey": {
 			"value": ""
 		},
-		"DS_CSVBULK_accountKey": {
-			"value": ""
+		"DS_CSVBULK_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
 		},
-		"LS_BULKPARQUET_accountKey": {
-			"value": ""
-		},
-		"DS_EVENTFILES_accountKey": {
-			"value": ""
-		},
-		"LS_EVENT_MANUALFILES_accountKey": {
-			"value": ""
-		},
-		"LS_MANUALFILE_PARQUET_accountKey": {
-			"value": ""
+		"DS_EVENTFILES_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
 		},
 		"DS_SINK_PARQUET_properties_typeProperties_url": {
 			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
@@ -62,8 +68,17 @@
 		"DS_SQLSERVER_STOREPROCEDURE_properties_typeProperties_userName": {
 			"value": "sa"
 		},
+		"LS_BULKPARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
 		"LS_DELETE_ACTIVITY_properties_typeProperties_url": {
 			"value": "https://storagedeletetest01.dfs.core.windows.net/"
+		},
+		"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
+		"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
 		},
 		"LS_MULTIPLEFILES_CSV_properties_typeProperties_url": {
 			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
@@ -95,22 +110,10 @@
 		"LS_SQL_ADLS_properties_typeProperties_url": {
 			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
 		},
-		"DS_CSVBULK_properties_typeProperties_url": {
-			"value": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
-		},
-		"LS_BULKPARQUET_properties_typeProperties_url": {
-			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
-		"DS_EVENTFILES_properties_typeProperties_url": {
-			"value": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
-		},
-		"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
-			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
-		"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
-			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
 		"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+			"value": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
+		},
+		"EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope": {
 			"value": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
 		},
 		"containerUri": {

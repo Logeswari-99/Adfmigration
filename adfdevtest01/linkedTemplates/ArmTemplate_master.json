@@ -7,6 +7,14 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adfdevtest01"
 		},
+		"DS_CSVBULK_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'DS_CSVBULK'"
+		},
+		"DS_EVENTFILES_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'DS_EVENTFILES'"
+		},
 		"DS_SINK_PARQUET_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'DS_SINK_PARQUET'"
@@ -15,9 +23,21 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'DS_SQLSERVER_STOREPROCEDURE'"
 		},
+		"LS_BULKPARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_BULKPARQUET'"
+		},
 		"LS_DELETE_ACTIVITY_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_DELETE_ACTIVITY'"
+		},
+		"LS_EVENT_MANUALFILES_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_EVENT_MANUALFILES'"
+		},
+		"LS_MANUALFILE_PARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_MANUALFILE_PARQUET'"
 		},
 		"LS_MULTIPLEFILES_CSV_accountKey": {
 			"type": "secureString",
@@ -47,25 +67,13 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_SQL_ADLS'"
 		},
-		"DS_CSVBULK_accountKey": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accountKey' of 'DS_CSVBULK'"
+		"DS_CSVBULK_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
 		},
-		"LS_BULKPARQUET_accountKey": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accountKey' of 'LS_BULKPARQUET'"
-		},
-		"DS_EVENTFILES_accountKey": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accountKey' of 'DS_EVENTFILES'"
-		},
-		"LS_EVENT_MANUALFILES_accountKey": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accountKey' of 'LS_EVENT_MANUALFILES'"
-		},
-		"LS_MANUALFILE_PARQUET_accountKey": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accountKey' of 'LS_MANUALFILE_PARQUET'"
+		"DS_EVENTFILES_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
 		},
 		"DS_SINK_PARQUET_properties_typeProperties_url": {
 			"type": "string",
@@ -83,9 +91,21 @@
 			"type": "string",
 			"defaultValue": "sa"
 		},
+		"LS_BULKPARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
 		"LS_DELETE_ACTIVITY_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://storagedeletetest01.dfs.core.windows.net/"
+		},
+		"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
+		},
+		"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
 		},
 		"LS_MULTIPLEFILES_CSV_properties_typeProperties_url": {
 			"type": "string",
@@ -127,27 +147,11 @@
 			"type": "string",
 			"defaultValue": "https://adlsdevsinktest01.dfs.core.windows.net/"
 		},
-		"DS_CSVBULK_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
-		},
-		"LS_BULKPARQUET_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
-		"DS_EVENTFILES_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
-		},
-		"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
-		"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
-		},
 		"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
+		},
+		"EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
 		},
@@ -178,11 +182,26 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"DS_CSVBULK_accountKey": {
+						"value": "[parameters('DS_CSVBULK_accountKey')]"
+					},
+					"DS_EVENTFILES_accountKey": {
+						"value": "[parameters('DS_EVENTFILES_accountKey')]"
+					},
 					"DS_SINK_PARQUET_accountKey": {
 						"value": "[parameters('DS_SINK_PARQUET_accountKey')]"
 					},
+					"LS_BULKPARQUET_accountKey": {
+						"value": "[parameters('LS_BULKPARQUET_accountKey')]"
+					},
 					"LS_DELETE_ACTIVITY_accountKey": {
 						"value": "[parameters('LS_DELETE_ACTIVITY_accountKey')]"
+					},
+					"LS_EVENT_MANUALFILES_accountKey": {
+						"value": "[parameters('LS_EVENT_MANUALFILES_accountKey')]"
+					},
+					"LS_MANUALFILE_PARQUET_accountKey": {
+						"value": "[parameters('LS_MANUALFILE_PARQUET_accountKey')]"
 					},
 					"LS_MULTIPLEFILES_CSV_accountKey": {
 						"value": "[parameters('LS_MULTIPLEFILES_CSV_accountKey')]"
@@ -202,26 +221,26 @@
 					"LS_SQL_ADLS_accountKey": {
 						"value": "[parameters('LS_SQL_ADLS_accountKey')]"
 					},
-					"DS_CSVBULK_accountKey": {
-						"value": "[parameters('DS_CSVBULK_accountKey')]"
+					"DS_CSVBULK_properties_typeProperties_url": {
+						"value": "[parameters('DS_CSVBULK_properties_typeProperties_url')]"
 					},
-					"LS_BULKPARQUET_accountKey": {
-						"value": "[parameters('LS_BULKPARQUET_accountKey')]"
-					},
-					"DS_EVENTFILES_accountKey": {
-						"value": "[parameters('DS_EVENTFILES_accountKey')]"
-					},
-					"LS_EVENT_MANUALFILES_accountKey": {
-						"value": "[parameters('LS_EVENT_MANUALFILES_accountKey')]"
-					},
-					"LS_MANUALFILE_PARQUET_accountKey": {
-						"value": "[parameters('LS_MANUALFILE_PARQUET_accountKey')]"
+					"DS_EVENTFILES_properties_typeProperties_url": {
+						"value": "[parameters('DS_EVENTFILES_properties_typeProperties_url')]"
 					},
 					"DS_SINK_PARQUET_properties_typeProperties_url": {
 						"value": "[parameters('DS_SINK_PARQUET_properties_typeProperties_url')]"
 					},
+					"LS_BULKPARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_BULKPARQUET_properties_typeProperties_url')]"
+					},
 					"LS_DELETE_ACTIVITY_properties_typeProperties_url": {
 						"value": "[parameters('LS_DELETE_ACTIVITY_properties_typeProperties_url')]"
+					},
+					"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
+						"value": "[parameters('LS_EVENT_MANUALFILES_properties_typeProperties_url')]"
+					},
+					"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_MANUALFILE_PARQUET_properties_typeProperties_url')]"
 					},
 					"LS_MULTIPLEFILES_CSV_properties_typeProperties_url": {
 						"value": "[parameters('LS_MULTIPLEFILES_CSV_properties_typeProperties_url')]"
@@ -244,20 +263,8 @@
 					"LS_SQL_ADLS_properties_typeProperties_url": {
 						"value": "[parameters('LS_SQL_ADLS_properties_typeProperties_url')]"
 					},
-					"DS_CSVBULK_properties_typeProperties_url": {
-						"value": "[parameters('DS_CSVBULK_properties_typeProperties_url')]"
-					},
-					"LS_BULKPARQUET_properties_typeProperties_url": {
-						"value": "[parameters('LS_BULKPARQUET_properties_typeProperties_url')]"
-					},
-					"DS_EVENTFILES_properties_typeProperties_url": {
-						"value": "[parameters('DS_EVENTFILES_properties_typeProperties_url')]"
-					},
-					"LS_EVENT_MANUALFILES_properties_typeProperties_url": {
-						"value": "[parameters('LS_EVENT_MANUALFILES_properties_typeProperties_url')]"
-					},
-					"LS_MANUALFILE_PARQUET_properties_typeProperties_url": {
-						"value": "[parameters('LS_MANUALFILE_PARQUET_properties_typeProperties_url')]"
+					"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+						"value": "[parameters('EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope')]"
 					}
 				}
 			},
@@ -321,8 +328,8 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
-						"value": "[parameters('EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope')]"
+					"EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope": {
+						"value": "[parameters('EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope')]"
 					}
 				}
 			},

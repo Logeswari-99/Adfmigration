@@ -7,7 +7,7 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adfdevtest01"
 		},
-		"EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope": {
+		"EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/4e05ce67-ca62-4362-b7ba-0edfdad5f729/resourceGroups/test-1/providers/Microsoft.Storage/storageAccounts/adlsdevcsvtriggertest"
 		}
@@ -17,7 +17,7 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('factoryName'), '/EVENTTRIGGER_MANUALFILES')]",
+			"name": "[concat(parameters('factoryName'), '/EVENTTRIGGER_MANUALFILES1')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -36,10 +36,38 @@
 				"typeProperties": {
 					"blobPathBeginsWith": "/eventinputcontainer/blobs/",
 					"ignoreEmptyBlobs": true,
-					"scope": "[parameters('EVENTTRIGGER_MANUALFILES_properties_typeProperties_scope')]",
+					"scope": "[parameters('EVENTTRIGGER_MANUALFILES1_properties_typeProperties_scope')]",
 					"events": [
 						"Microsoft.Storage.BlobCreated"
 					]
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SCH_BANK_TRIGGERSOURCE')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "PL_COPY_ADLSSCV_TO_ADLSPARQUET",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Day",
+						"interval": 1,
+						"startTime": "2026-12-04T16:27:00",
+						"timeZone": "India Standard Time"
+					}
 				}
 			},
 			"dependsOn": []
