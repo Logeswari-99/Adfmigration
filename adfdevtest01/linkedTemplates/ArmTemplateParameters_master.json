@@ -35,6 +35,12 @@
 		"LS_SQL_ADLS_accountKey": {
 			"value": ""
 		},
+		"DS_CSVBULK_accountKey": {
+			"value": ""
+		},
+		"LS_BULKPARQUET_accountKey": {
+			"value": ""
+		},
 		"DS_SINK_PARQUET_properties_typeProperties_url": {
 			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
 		},
@@ -79,6 +85,12 @@
 		},
 		"LS_SQL_ADLS_properties_typeProperties_url": {
 			"value": "https://adlsdevsinktest01.dfs.core.windows.net/"
+		},
+		"DS_CSVBULK_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggertest.dfs.core.windows.net/"
+		},
+		"LS_BULKPARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevcsvtriggersinktes.dfs.core.windows.net/"
 		},
 		"containerUri": {
 			"value": ""
