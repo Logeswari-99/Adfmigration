@@ -1,0 +1,24 @@
+{
+	"name": "SCH_BANK_TRIGGERSOURCE",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_COPY_ADLSSCV_TO_ADLSPARQUET",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-12-04T16:25:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
